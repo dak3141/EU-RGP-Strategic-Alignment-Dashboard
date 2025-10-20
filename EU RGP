@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EU RGP Strategic Alignment Dashboard</title>
+    <!-- Load Tailwind CSS --><script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configure Tailwind for Inter font and custom colors --><script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-blue': '#1a2a51',
+                        'accent-gold': '#FACC15',
+                        // SOLID, REFINED PILLAR COLORS
+                        'pillar-1': '#2C528B', // Dark Blue for Resilient Society
+                        'pillar-2': '#059669', // Solid Green for Closer to Europe
+                        'pillar-3': '#bf0d34', // AI-Burgundy for Businesses & Connectivity (Solid Red)
+                        // AIFA-Branding Colors
+                        'ai-dark': '#382a27',     // Dark Brown/Near Black
+                        'ai-burgundy': '#bf0d34', // Dark Red/Burgundy
+                        'ai-salmon': '#ff8269',   // Light Coral/Salmon
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Base styles for the Inter font */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fa;
+        }
+        /* Custom shadows and styles for cards */
+        .card-shadow {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+<body class="min-h-screen antialiased text-ai-dark">
+
+    <div id="app" class="p-4 sm:p-8 lg:p-12">
+        <!-- Header --><header class="text-center mb-12 py-6 rounded-xl bg-primary-blue text-white card-shadow">
+            <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">
+                AIFA: Maximizing Impact on the EU Resilience and Growth Plan (RGP)
+            </h1>
+            <p class="mt-2 text-xl font-light text-gray-200">
+                Strategic Alignment and Transformative Value Proposition (2024–2027)
+            </p>
+        </header>
+        
+        <!-- RGP Pillars Key (Updated Colors) --><section class="mb-12">
+            <h2 class="text-2xl font-bold mb-4 text-center text-primary-blue">
+                EU Resilience and Growth Plan (RGP) Pillars: Key to Alignment
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+                <div class="p-5 rounded-xl text-white card-shadow bg-pillar-1">
+                    <span class="text-lg font-bold block">Pillar 1:</span>
+                    <span class="text-2xl font-extrabold">Resilient Armenian Society</span>
+                </div>
+                <div class="p-5 rounded-xl text-white card-shadow bg-pillar-2">
+                    <span class="text-lg font-bold block">Pillar 2:</span>
+                    <span class="text-2xl font-extrabold">Bringing Armenia Closer to Europe</span>
+                </div>
+                <div class="p-5 rounded-xl text-white card-shadow bg-pillar-3">
+                    <span class="text-lg font-bold block">Pillar 3:</span>
+                    <span class="text-2xl font-extrabold">Investing in Businesses & Connectivity</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Content Grid --><main class="grid gap-8">
+            <h2 class="text-3xl font-bold mb-4 text-center text-primary-blue">
+                Partner Alignment & High-Impact Projects
+            </h2>
+            <!-- The grid is now set to display 4 blocks, 2x2 on large screens, or 4x1/2x2 on XL screens -->
+            <div id="recommendations-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4 gap-6">
+                <!-- All four strategic cards will be populated here by JavaScript -->
+            </div>
+        </main>
+
+        <!-- Removed the separate AIFA section, as its content is now integrated into the JS data model below -->
+
+    </div>
+
+    <script>
+        // Data structure containing all organizations, their alignments, and projects
+        const recommendationsData = [
+            // --- FAST (Foundation for Armenian Science and Technology) ---
+            {
+                org: 'FAST (Foundation for Armenian Science and Technology)',
+                icon: '🚀',
+                color: 'bg-primary-blue',
+                items: [
+                    {
+                        pillar: 'Pillar 3: Investing in Businesses',
+                        pillar_color: 'pillar-3',
+                        value: 'Key national driver for innovation in AI and Deep Tech acceleration, creating globally competitive, market-ready solutions. This effort also includes a vital <b>educational component</b> to upskill company founders and their teams.',
+                        project_title: 'Deep Tech Acceleration and Diaspora Mentorship Platform',
+                        project_details: [
+                            { title: 'Contribution', detail: 'Provides strategic support and mandatory deep mentorship through the Revive Deep Tech Accelerator, crucially leveraging a global network of diaspora entrepreneurs and experts to ensure startups are globally competitive and EU market-ready.' },
+                            { title: 'Target & Scale', detail: 'Focuses on 20-30 high-potential Deep Tech startups per year, primarily in AI, engineering, and biotech.' },
+                            { title: 'Potential Impact', detail: 'Creation of 500+ high-value jobs in high-growth sectors, fostering export diversification and securing foreign direct investment.' }
+                        ]
+                    },
+                    {
+                        pillar: 'Pillar 1: National Workforce & Skills',
+                        pillar_color: 'pillar-1',
+                        value: "Strengthens Armenia's high-tech workforce and curbs talent migration by building deep AI/STEM skills across all regions. The curriculum is tailored to the specific employment needs of vulnerable groups.",
+                        project_title: 'National Generation AI Expansion and Educator Training Program',
+                        project_details: [
+                            { title: 'Contribution', detail: 'Scales the Generation AI High School Project by focusing on curriculum integration and high-demand skills training across key demographics. Includes diaspora academic support for curriculum development.' },
+                            { title: 'Target & Scale', detail: 'Aims to train 10,000+ students and upskill 500+ educators, with dedicated programs for <b>University Students</b> (advanced research), <b>Displaced Individuals</b> (rapid digital reskilling), and <b>Teachers/Administrators</b> (pedagogical support).' },
+                            { title: 'Potential Impact', detail: 'Future-proofing the national workforce, supporting the economic integration of displaced persons, and positioning Armenia as a regional tech talent hub.' }
+                        ]
+                    },
+                    {
+                        pillar: 'Pillar 2 & 3: Strategic AI Governance (Capacity Bridge)',
+                        pillar_color: 'pillar-2',
+                        value: "FAST acts as the chief technical advisory body and a <b class=\"font-bold\">technical bridge</b> to align Armenia's AI governance frameworks with emerging European standards (e.g., EU AI Act), building governmental and institutional capacity for regulatory readiness.",
+                        project_title: 'AI Governance and Policy Literacy Initiative',
+                        project_details: [
+                            { title: 'Contribution', detail: 'Establishes a joint FAST-EU working group to co-develop the national AI strategy and facilitate rapid regulatory alignment. It includes <b class="font-bold">educational workshops</b> on tech ethics and policy compliance, with guest lecturers from the global Armenian expert network.' },
+                            { title: 'Target & Scale', detail: 'Focuses on policymakers, parliamentary committees, judiciary members, and government technical staff.' },
+                            { title: 'Potential Impact', detail: 'Accelerates CEPA/EU integration for the tech sector, ensures responsible AI adoption, and strengthens the institutional capacity for technology governance.' }
+                        ]
+                    }
+                ]
+            },
+            // --- HENAR Foundation ---
+            {
+                org: 'Henar Foundation',
+                icon: '⚕️',
+                color: 'bg-primary-blue',
+                items: [
+                    {
+                        pillar: 'Pillar 1: Resilient Society (Health)',
+                        pillar_color: 'pillar-1',
+                        value: 'Transforms the public healthcare ecosystem, focusing on Primary Care and Digital Transformation to address systemic service gaps.',
+                        project_title: 'Digital Primary Care Network',
+                        project_details: [
+                            { title: 'Contribution', detail: 'Implements digital health enablers (telemedicine, centralized data systems) to connect remote/underserved communities with central medical expertise. This project heavily relies on diaspora technical and medical expertise for deployment and training.' },
+                            { title: 'Target & Scale', detail: 'Targets 50 remote primary care facilities, serving approximately 100,000 rural and border region citizens, including Syunik.' },
+                            { title: 'Potential Impact', detail: 'Ensures equal access to quality care, reduces regional disparities in health outcomes, and increases overall health system efficiency.' }
+                        ]
+                    },
+                    {
+                        pillar: 'Pillar 2: Closer to Europe (Twinning & Capacity)',
+                        pillar_color: 'pillar-2',
+                        value: 'Expertise in Talent Development and Partnership Brokerage provides a channel for <b class="font-bold">rapidly transferring and localizing EU standards</b> into public health administration, powering government capacity to manage European reforms.',
+                        project_title: 'Health Sector Twinning and Institutional Capacity Program',
+                        project_details: [
+                            { title: 'Contribution', detail: 'Brokers Twinning or Technical Assistance and Information Exchange (TAIEX) projects and mobilizes diaspora medical experts to transfer EU best practices in hospital and public health administration, governance, and quality control.' },
+                            { title: 'Target & Scale', detail: 'Targets Ministry of Health personnel, hospital administrators, and medical training institutions nationwide, focusing on institutional capacity building.' },
+                            { title: 'Potential Impact', detail: 'Achieves alignment of health sector operational and quality standards with EU regulatory frameworks, improving trust and governance.' }
+                        ]
+                    },
+                    {
+                        pillar: 'Pillar 2 & 3: MedTech Export & Alignment',
+                        pillar_color: 'pillar-3',
+                        value: "Henar can bridge the gap between local Medical Technology (MedTech) innovation and strict European Union market access requirements (Medical Device Regulation - MDR / In Vitro Diagnostic Regulation - IVDR) to boost high-value health exports.",
+                        project_title: 'EU MedTech Certification Gateway',
+                        project_details: [
+                            { title: 'Contribution', detail: 'Launches a Henar-managed technical assistance program providing specialized consultation and support to help local companies navigate complex EU compliance and certification processes, utilizing diaspora experts in medical device regulation.' },
+                            { title: 'Target & Scale', detail: 'Aims to certify 15-20 Armenian MedTech Small and Medium-sized Enterprises (SMEs) and startups for EU market entry.' },
+                            { title: 'Potential Impact', detail: 'Accelerates export diversification into high-value European supply chains, potentially generating significant new annual exports.' }
+                        ]
+                    }
+                ]
+            },
+            // --- SRF (Spiritual Revival Foundation) ---
+            {
+                org: 'SRF (Spiritual Revival Foundation)',
+                icon: '🕊️',
+                color: 'bg-primary-blue',
+                items: [
+                    {
+                        pillar: 'Pillar 1: Resilient Society (Trauma)',
+                        pillar_color: 'pillar-1',
+                        value: 'Addresses deep-seated psycho-spiritual and trauma needs of displaced individuals and war-affected communities. Psycho-social stability is a precondition for employment integration.',
+                        project_title: 'Trauma and Resilience Centers',
+                        project_details: [
+                            { title: 'Contribution', detail: 'Integrates SRF’s psycho-spiritual empowerment programs and counseling services into long-term integration frameworks for displaced persons, leveraging diaspora clinical expertise for advanced training and support.' },
+                            { title: 'Target & Scale', detail: 'Establishes centers in major cities hosting displaced populations, aiming to support 5,000+ individuals directly.' },
+                            { title: 'Potential Impact', detail: 'Creates the necessary psycho-social foundation for successful long-term economic integration and reduces social volatility and risk.' }
+                        ]
+                    },
+                    {
+                        pillar: 'Pillar 1: Democratic Reform (Local Capacity)',
+                        pillar_color: 'pillar-1',
+                        value: 'Community-focused work supports local stability and cohesion, strengthening the social fabric and <b class="font-bold">empowering local administrative capacity</b> to manage EU-backed resilience initiatives.',
+                        project_title: 'Resilience Building and Local Governance Capacity in Border Regions',
+                        project_details: [
+                            { title: 'Contribution', detail: 'Partners with the EU to facilitate community capacity building, local governance dialogue, and conflict resolution training in sensitive border areas, engaging diaspora civic leaders for best practice transfer.' },
+                            { title: 'Target & Scale', detail: 'Targets community leaders and local government structures in 10-15 border municipalities, particularly in Syunik.' },
+                            { title: 'Potential Impact', detail: 'Enhances local ownership of RGP infrastructure investments and strengthens democratic resilience against external destabilizing influences.' }
+                        ]
+                    },
+                    {
+                        pillar: 'Pillar 1 & 2: Tech Ethics & Social Cohesion',
+                        pillar_color: 'pillar-1',
+                        value: "SRF's focus on social stability and community dialogue can establish a critical platform on the ethical, social, and psychological impact of emerging technologies (like AI) in the public sphere.",
+                        project_title: 'Ethics in Tech & Governance Platform',
+                        project_details: [
+                            { title: 'Contribution', detail: 'Establishes an SRF-hosted platform, supported by EU democratic initiatives, to facilitate civil society and expert dialogue on technology governance, disinformation, and social cohesion.' },
+                            { title: 'Target & Scale', detail: 'Engages civil society organizations, media, and technology policy experts nationwide.' },
+                            { title: 'Potential Impact', detail: 'Fosters responsible technology governance and strengthens public trust in institutions, crucial for democratic stability.' }
+                        ]
+                    }
+                ]
+            },
+            // --- AIFA (Strategic Coordinating Hub and EU Bridge) ---
+            {
+                org: 'AIFA (Strategic Coordinating Hub and EU Bridge)',
+                icon: '🌐', // Globe icon
+                color: 'bg-ai-dark', // Distinct color for AIFA card header
+                items: [
+                    {
+                        pillar: 'All Pillars: Strategic System Integration & Policy Dialogue',
+                        pillar_color: 'ai-burgundy', // Aligns with the border accent color
+                        value: 'AIFA serves as the central <b class="font-bold">System Integrator</b>, ensuring specialized efforts (FAST, Henar, SRF) are coherent. It provides a credible <b class="font-bold">private-sector and diaspora voice</b> within the High-Level Policy Dialogue (HLPD) to harmonize RGP reforms with private investment priorities.',
+                    },
+                    {
+                        pillar: 'Pillar 3: Strategic Risk Mitigation & Resource Blending',
+                        pillar_color: 'pillar-3',
+                        value: 'AIFA/Afeyan Philanthropies provides strategic risk mitigation mechanisms to serve as the <b class="font-bold">First-Loss</b> or risk-sharing layer. This de-risks major strategic infrastructure and energy initiatives, directly amplifying the RGP\'s influence to attract and coordinate larger institutional partners.',
+                    },
+                    {
+                        pillar: 'Pillar 2: Capacity Building & EU Alignment',
+                        pillar_color: 'pillar-2',
+                        value: 'AIFA strategically supports and coordinates regional hubs that provide broad-based technical assistance and expertise. This ensures various Armenian stakeholders achieve full Comprehensive and Enhanced Partnership Agreement (CEPA) and EU regulatory compliance, building the foundational capacity needed to absorb and maximize European investments.',
+                    }
+                ]
+            }
+        ];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.getElementById('recommendations-container');
+            // Define colors based on Tailwind config names for dynamic use
+            const pillarColors = {
+                'pillar-1': 'bg-pillar-1', // Resilient Society (Dark Blue)
+                'pillar-2': 'bg-pillar-2', // Closer to Europe (Solid Green)
+                'pillar-3': 'bg-pillar-3', // Businesses & Connectivity (AI-Burgundy)
+                'ai-burgundy': 'bg-ai-burgundy', // Explicitly include ai-burgundy for the AIFA item accent
+            };
+
+            recommendationsData.forEach(orgData => {
+                const orgCard = document.createElement('div');
+                orgCard.className = 'flex flex-col rounded-2xl bg-white card-shadow overflow-hidden transition duration-300 hover:scale-[1.02] hover:shadow-xl';
+
+                // Organization Header
+                const orgHeader = `
+                    <div class="p-6 ${orgData.color} text-white">
+                        <div class="text-4xl mb-2">${orgData.icon}</div>
+                        <h3 class="text-2xl font-bold">${orgData.org}</h3>
+                    </div>
+                `;
+
+                // Individual Recommendations
+                const itemsHtml = orgData.items.map(item => {
+                    let detailsHtml = '';
+                    
+                    // Create the detailed bullet list for the project (Only for FAST, Henar, SRF)
+                    if (item.project_details && item.project_details.length > 0) {
+                        const listItems = item.project_details.map(detail => 
+                            `<li class="mb-2"><b class="text-ai-dark">${detail.title}:</b> ${detail.detail}</li>`
+                        ).join('');
+                        
+                        detailsHtml = `
+                            <p class="font-semibold text-gray-700 mt-3">Recommended Project: <b>${item.project_title}</b></p>
+                            <ul class="list-disc pl-5 mt-2 text-sm text-gray-700 space-y-2">
+                                ${listItems}
+                            </ul>
+                        `;
+                    }
+                    
+                    return `
+                        <div class="p-5 border-t border-gray-100 flex-1">
+                            <!-- Use a simplified title for the AIFA sections -->
+                            <div class="inline-block px-3 py-1 text-xs font-semibold rounded-full text-white mb-2 ${pillarColors[item.pillar_color]}">
+                                ${item.pillar}
+                            </div>
+                            <p class="font-semibold text-gray-700 mt-2">Value Proposition:</p>
+                            <p class="text-sm text-gray-600 italic">${item.value}</p>
+                            ${detailsHtml}
+                        </div>
+                    `;
+                }).join('');
+
+                orgCard.innerHTML = orgHeader + itemsHtml;
+                container.appendChild(orgCard);
+            });
+        });
+    </script>
+</body>
+</html>
